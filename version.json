@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
-  "notes": "Aplicativo Android com funcionamento offline, verificação de novas versões e botão de atualização.",
-  "released": "2026-11-16"
+  "version": "0.5.0",
+  "notes": "Casca do laboratório: uma simulação por matéria (matemática, química, física e biologia) e jogo de turma Passa ou Paga, com adaptação PCD. Publicado antes do teste real do Nabi.",
+  "released": "2027-01-01"
 }

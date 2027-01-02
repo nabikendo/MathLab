@@ -100,7 +100,7 @@ small{color:#33475e}
 <div id="updateNotice" role="status" style="display:none;position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99;background:#10243e;color:#fff;padding:15px;border:3px solid #fff;border-radius:16px;max-width:calc(100vw - 24px)">
 Nova versão do MathLab disponível. <button class="btn" id="updateNow">Atualizar agora</button> <button class="btn" id="updateLater">Mais tarde</button></div>
 <script>
-const MATHLAB_VERSION='0.4.0';
+const MATHLAB_VERSION='0.5.0';
 const $=id=>document.getElementById(id);
 let prog=JSON.parse(localStorage.getItem('mathlab-progress')||'{}');
 function salvar(){localStorage.setItem('mathlab-progress',JSON.stringify(prog));$('prog').textContent=prog.feitos?'⭐ Desafios feitos: '+prog.feitos:''}
