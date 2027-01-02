@@ -1,23 +1,44 @@
-# MathLab — Android e Web
+# MathLab — Laboratório da Escola
 
-## Estado
-O MathLab é um protótipo educacional. A interface e 12 exercícios demonstrativos funcionam offline. O Android é empacotado com Capacitor e usa a mesma interface.
+Jogos e simulações de **Matemática, Química, Física e Biologia** para a escola:
+mexer, ver acontecer e aprender. Feito para todos, com adaptação desde o
+nascimento: alto contraste, letra grande (botão A+), alvos de toque grandes e
+cor nunca sozinha (sempre com forma e texto).
 
-## Android
-- Requisitos de build: Node.js 22, Java 21 e Android SDK.
-- `npm install`, `npx cap add android`, `npx cap sync android`, `cd android && ./gradlew assembleDebug`.
-- O workflow `.github/workflows/release.yml` compila `MathLab-Android-TESTE.apk` e anexa à Release. APK de testes usa chave debug efêmera e **não garante atualização por cima** de APK anterior.
-- Para APK de produção atualizável, configure quatro secrets em GitHub Actions: `ANDROID_KEYSTORE_BASE64` (conteúdo base64 de um arquivo JKS persistente), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`. Guarde o JKS original fora do repositório. O workflow produz `MathLab-Android.apk` com a mesma chave a cada versão.
-- A instalação de APK baixado requer confirmação do Android; o app não instala atualizações silenciosamente.
+## O que tem
+- **Matemática — Frações:** monte a fração nos controles e veja a barra pintar.
+- **Química — Monte a molécula:** junte átomos e descubra a fórmula (água, CO₂, CH₄).
+- **Física — Pêndulo:** mude o fio e a gravidade (Lua, Terra, Júpiter) e veja o ritmo.
+- **Biologia — Dentro da célula:** toque em cada parte e saiba o que ela faz.
+- **Jogos de Turma — Passa ou Paga:** equipe contra equipe, com modo professor
+  (matéria, ano e quantidade), tempo, placar e torta virtual no erro.
+  Perguntas próprias, ligadas aos objetos de conhecimento da BNCC.
 
-## Atualizações
-- O aplicativo consulta `version.json` no GitHub ao abrir e pelo botão de atualização.
-- Quando a versão remota é superior, mostra **Atualizar agora** e **Mais tarde**. No Android, **Atualizar agora** abre a Release correspondente, onde o usuário baixa o APK assinado e confirma a instalação. A verificação requer internet; as atividades demonstrativas não.
-- Para publicar uma versão, altere `version.json`, `package.json` e as constantes `MATHLAB_VERSION` nos arquivos `index.html` e `www/index.html`. Faça push na main; o workflow gera o pacote.
-- Para atualizar um APK instalado sem desinstalar, é necessário preservar **o mesmo applicationId e a mesma chave de assinatura** e incrementar o `versionCode`.
+> Nomes: a mecânica é inspirada em jogos de perguntas conhecidos, mas o nome
+> do jogo é próprio (**Passa ou Paga**) e nenhuma marca de terceiros é usada.
 
-## Limitações
-Não há currículo completo, banco ENEM oficial, IA, sincronização de contas, avaliação adaptativa validada ou instalação automática de APK. O aplicativo Android abre a página de Release para baixar a atualização; a instalação continua sob controle do Android.
+## Como abrir
+- Web: abra `index.html` no navegador, ou sirva a pasta:
+  `python3 -m http.server 8765` e acesse `http://localhost:8765`.
+- Funciona offline depois de aberto; o progresso fica salvo no aparelho.
+- Android: empacotado com Capacitor (`br.com.nabikendo.mathlab`), mesma interface.
 
-## Repositório
-Este projeto possui código e distribuição próprios. Código-fonte: https://github.com/nabikendo/MathLab
+## Android e publicação
+- Build: Node.js 22, Java 21 e Android SDK — `npm install`, `npx cap add android`,
+  `npx cap sync android`, `cd android && ./gradlew assembleDebug`.
+- Publicar uma versão: altere `version.json`, `package.json` e `MATHLAB_VERSION`
+  em `index.html` e `www/index.html`, com push na main. O workflow gera o pacote.
+- APK de testes usa chave debug efêmera e não garante atualização por cima.
+  Para produção atualizável, configure os secrets `ANDROID_KEYSTORE_BASE64`,
+  `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` e `ANDROID_KEY_PASSWORD`
+  (guarde o JKS fora do repositório) e preserve applicationId e chave.
+
+## Limites honestos
+Casca inicial: uma simulação por matéria e um banco de 24 perguntas.
+Ainda não há currículo completo, contas, sincronização nem avaliação validada.
+
+## Próximos passos
+1. Mais simulações por matéria (gráfico arrastável, circuito, cadeia alimentar).
+2. Banco de perguntas maior, por ano e habilidade.
+3. Sons e vibração configuráveis; modo tela cheia para projetor.
+4. APK release assinado e registro do pacote na Play.
